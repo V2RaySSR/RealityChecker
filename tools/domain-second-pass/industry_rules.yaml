@@ -1,0 +1,239 @@
+industries:
+  - id: agriculture
+    name: 农业林业渔业
+    definition: 农作物、畜牧、水产、林业以及相关农林渔服务活动。
+    priority: 10
+    domain_patterns: []
+    keywords: [agriculture, farm, farming, forestry, fishery, crop, livestock, seed, grain, dairy, aquaculture, 农业, 农场, 林业, 渔业, 畜牧, 水产, 种子, 粮食]
+    negative_keywords: []
+  - id: energy_mining
+    name: 能源/采矿/油气
+    definition: 石油、天然气、煤炭、矿产开采、能源生产和相关设备服务。
+    priority: 12
+    domain_patterns: []
+    keywords: [energy, oil, gas, petroleum, coal, mining, mineral, drilling, renewable, solar, wind power, 能源, 石油, 天然气, 煤炭, 采矿, 矿业, 光伏, 风电]
+    negative_keywords: []
+  - id: utilities
+    name: 公用事业
+    definition: 电力、燃气、水务、供热、污水处理等公共基础服务。
+    priority: 10
+    domain_patterns: []
+    keywords: [utility, utilities, electricity, power grid, water supply, gas utility, wastewater, sewage, 公用事业, 电力, 电网, 供水, 水务, 燃气, 污水]
+    negative_keywords: []
+  - id: construction
+    name: 建筑/基础设施
+    definition: 建筑施工、工程承包、装修、建筑材料和基础设施建设。
+    priority: 10
+    domain_patterns: []
+    keywords: [construction, contractor, infrastructure, architecture, building, engineering, cement, concrete, 建筑, 工程, 基建, 施工, 装修, 水泥, 混凝土]
+    negative_keywords: []
+  - id: manufacturing
+    name: 制造业
+    definition: 工业制造、机械设备、电子器件、加工生产和供应链制造。
+    priority: 10
+    domain_patterns: []
+    keywords: [manufacturing, factory, machinery, industrial, equipment, production, OEM, electronics, hardware, 制造, 工厂, 机械, 工业, 设备, 加工, 生产]
+    negative_keywords: []
+  - id: wholesale_b2b
+    name: 批发/B2B
+    definition: 批发贸易、分销、B2B 采购和企业间商品流通。
+    priority: 8
+    domain_patterns: []
+    keywords: [wholesale, distributor, supplier, sourcing, procurement, B2B, 批发, 分销, 供应商, 采购, 货源]
+    negative_keywords: []
+  - id: retail_ecommerce
+    name: 零售/电商
+    definition: 面向消费者的零售、线上商城、购物平台和商品销售。
+    priority: 15
+    domain_patterns: [amazon.com, ebay.com, shopify.com, taobao.com, tmall.com, jd.com]
+    keywords: [shop, shopping, store, ecommerce, e-commerce, cart, checkout, product, retail, buy now, 购物, 商城, 电商, 商品, 零售, 加入购物车, 下单]
+    negative_keywords: []
+  - id: transportation_logistics
+    name: 交通物流
+    definition: 运输、物流、仓储、快递、港口、航空和车辆运输服务。
+    priority: 10
+    domain_patterns: []
+    keywords: [logistics, shipping, freight, warehouse, delivery, courier, transport, airline, cargo, tracking, 物流, 运输, 快递, 仓储, 货运, 航空, 港口]
+    negative_keywords: []
+  - id: travel_hospitality_foodservice
+    name: 旅游住宿餐饮
+    definition: 酒店、旅游、票务、餐饮、外卖和休闲接待服务。
+    priority: 10
+    domain_patterns: [booking.com, tripadvisor.com, airbnb.com]
+    keywords: [hotel, travel, tourism, booking, restaurant, food delivery, menu, reservation, accommodation, 旅游, 酒店, 住宿, 餐饮, 餐厅, 外卖, 预订, 景区]
+    negative_keywords: []
+  - id: food_beverage
+    name: 食品饮料
+    definition: 食品、饮料、农产品加工、餐食品牌和消费食品制造。
+    priority: 9
+    domain_patterns: []
+    keywords: [food, beverage, drink, snack, bakery, coffee, tea, restaurant supply, 食品, 饮料, 零食, 烘焙, 咖啡, 茶饮]
+    negative_keywords: []
+  - id: media_publishing
+    name: 信息传媒出版
+    definition: 新闻、出版、影视、音乐、播客、流媒体和内容分发。
+    priority: 12
+    domain_patterns: [youtube.com, netflix.com, spotify.com, medium.com, wordpress.com]
+    keywords: [news, media, publishing, magazine, video, streaming, music, podcast, article, blog, 新闻, 媒体, 出版, 视频, 直播, 音乐, 播客, 文章, 博客]
+    negative_keywords: []
+  - id: software_it
+    name: 软件/IT/开发者工具
+    definition: 软件产品、开发者工具、API、SaaS、IT 服务和技术平台。
+    priority: 20
+    domain_patterns: [github.com, gitlab.com, npmjs.com, python.org, vercel.com, stackoverflow.com]
+    keywords: [software, developer, developers, API, SDK, SaaS, code, coding, git, repository, documentation, docs, app platform, 软件, 开发者, 代码, 编程, 文档, 接口, 技术平台]
+    negative_keywords: []
+  - id: cloud_infrastructure
+    name: 云服务/主机/CDN/互联网基础设施
+    definition: 云计算、主机托管、CDN、DNS、网络安全、数据中心和互联网基础设施。
+    priority: 18
+    domain_patterns: [cloudflare.com, cloudflare.net, aws.amazon.com, azure.microsoft.com, digitalocean.com, akamai.com]
+    keywords: [cloud, hosting, CDN, DNS, server, data center, edge network, SSL, TLS, proxy, security, infrastructure, 云服务, 主机, 服务器, 数据中心, 边缘网络, 域名解析, 网络安全]
+    negative_keywords: []
+  - id: telecommunications
+    name: 通信
+    definition: 电信运营、互联网接入、移动通信、宽带和通信设备服务。
+    priority: 10
+    domain_patterns: []
+    keywords: [telecom, telecommunications, mobile network, broadband, fiber, 5G, carrier, ISP, 通信, 电信, 宽带, 光纤, 运营商, 移动网络]
+    negative_keywords: []
+  - id: finance_banking_payment
+    name: 金融/银行/支付
+    definition: 银行、证券、投资、支付、钱包、借贷和金融科技服务。
+    priority: 20
+    domain_patterns: [paypal.com, visa.com, mastercard.com, stripe.com]
+    keywords: [bank, banking, finance, payment, wallet, loan, credit, investment, trading, fintech, checkout, 金融, 银行, 支付, 钱包, 贷款, 信用卡, 投资, 证券, 交易]
+    negative_keywords: []
+  - id: insurance
+    name: 保险
+    definition: 人寿、健康、财产、车辆、商业保险和风险保障服务。
+    priority: 12
+    domain_patterns: []
+    keywords: [insurance, insurer, policy, claim, coverage, life insurance, health insurance, 保险, 保单, 理赔, 保障, 车险, 寿险]
+    negative_keywords: []
+  - id: real_estate
+    name: 房地产/租赁
+    definition: 房产销售、租赁、物业、商业地产和房地产服务。
+    priority: 10
+    domain_patterns: [zillow.com, realtor.com]
+    keywords: [real estate, property, apartment, rent, rental, mortgage, housing, realtor, 房地产, 房产, 租房, 公寓, 物业, 楼盘, 按揭]
+    negative_keywords: []
+  - id: professional_services
+    name: 专业服务
+    definition: 咨询、法律、会计、人力资源、设计、工程和企业专业服务。
+    priority: 8
+    domain_patterns: []
+    keywords: [consulting, consultant, legal, law firm, accounting, audit, HR, recruitment, agency, professional services, 咨询, 法律, 律所, 会计, 审计, 人力资源, 招聘, 设计服务]
+    negative_keywords: []
+  - id: advertising_marketing_analytics
+    name: 广告营销/数据分析
+    definition: 广告投放、营销技术、增长工具、用户分析和数据优化服务。
+    priority: 16
+    domain_patterns: [optimizely.com, googleadservices.com]
+    keywords: [advertising, marketing, analytics, attribution, campaign, conversion, SEO, SEM, growth, optimization, ads, 广告, 营销, 数据分析, 投放, 增长, 转化, 优化]
+    negative_keywords: []
+  - id: education_research
+    name: 教育/培训/研究
+    definition: 学校、高等教育、在线课程、培训、图书馆和研究机构。
+    priority: 16
+    domain_patterns: ["*.edu", coursera.org, edx.org, khanacademy.org]
+    keywords: [education, school, university, college, course, learning, training, library, research, academy, 教育, 学校, 大学, 学院, 课程, 培训, 图书馆, 研究]
+    negative_keywords: []
+  - id: healthcare
+    name: 医疗健康
+    definition: 医院、诊所、医疗服务、健康管理、器械和在线医疗。
+    priority: 14
+    domain_patterns: []
+    keywords: [health, healthcare, hospital, clinic, doctor, medical, patient, wellness, telemedicine, 医疗, 健康, 医院, 诊所, 医生, 患者, 康复]
+    negative_keywords: []
+  - id: pharma_biotech
+    name: 医药/生物科技
+    definition: 药品、生物技术、疫苗、临床试验和生命科学研发。
+    priority: 14
+    domain_patterns: []
+    keywords: [pharma, pharmaceutical, biotech, vaccine, clinical trial, life science, drug discovery, medicine, 医药, 制药, 生物科技, 疫苗, 临床试验, 生命科学]
+    negative_keywords: []
+  - id: government_public
+    name: 政府/公共服务
+    definition: 政府机构、公共事务、政务服务、监管和公共数据。
+    priority: 18
+    domain_patterns: ["*.gov", "*.gov.cn", europa.eu, un.org]
+    keywords: [government, public service, ministry, department, regulator, municipality, census, 政府, 政务, 公共服务, 监管, 部门, 市政, 统计局]
+    negative_keywords: []
+  - id: nonprofit_social
+    name: 公益/社会服务
+    definition: 非营利组织、慈善、社会救助、社区服务和公益项目。
+    priority: 10
+    domain_patterns: ["*.org"]
+    keywords: [nonprofit, charity, foundation, donation, volunteer, social service, NGO, 公益, 慈善, 基金会, 捐赠, 志愿者, 社会服务]
+    negative_keywords: []
+  - id: arts_entertainment_sports
+    name: 艺术娱乐体育
+    definition: 艺术、文化、演出、体育、票务、俱乐部和娱乐活动。
+    priority: 10
+    domain_patterns: []
+    keywords: [art, entertainment, sports, concert, ticket, theater, movie, club, event, recreation, 艺术, 娱乐, 体育, 演出, 电影, 票务, 俱乐部, 活动]
+    negative_keywords: []
+  - id: gaming
+    name: 游戏
+    definition: 电子游戏、游戏平台、电竞、游戏社区和互动娱乐。
+    priority: 16
+    domain_patterns: [steampowered.com, epicgames.com, twitch.tv]
+    keywords: [game, gaming, esports, player, gameplay, console, Steam, 游戏, 电竞, 玩家, 手游, 主机游戏]
+    negative_keywords: []
+  - id: gambling
+    name: 博彩
+    definition: 赌博、博彩、赌场、投注平台和彩票相关服务。
+    priority: 18
+    domain_patterns: []
+    keywords: [casino, gambling, betting, sportsbook, lottery, poker, 博彩, 赌博, 赌场, 投注, 彩票, 扑克]
+    negative_keywords: []
+  - id: adult
+    name: 成人内容
+    definition: 成人内容、成人娱乐、约会和相关限制级网站。
+    priority: 18
+    domain_patterns: []
+    keywords: [adult, porn, xxx, nude, escort, 成人, 色情, 裸聊, 约会]
+    negative_keywords: []
+  - id: automotive
+    name: 汽车
+    definition: 汽车制造、销售、维修、配件、出行和车辆服务。
+    priority: 10
+    domain_patterns: [tesla.com]
+    keywords: [automotive, car, vehicle, auto parts, EV, electric vehicle, dealership, repair, 汽车, 车辆, 新能源车, 电动车, 4S店, 配件, 维修]
+    negative_keywords: []
+  - id: fashion_beauty
+    name: 时尚美妆
+    definition: 服装、鞋履、珠宝、美妆、护肤和个人护理消费品牌。
+    priority: 10
+    domain_patterns: []
+    keywords: [fashion, apparel, clothing, shoes, beauty, cosmetics, skincare, jewelry, 时尚, 服装, 鞋履, 美妆, 护肤, 珠宝]
+    negative_keywords: []
+  - id: home_garden
+    name: 家居园艺
+    definition: 家具、家装、家居用品、园艺、庭院和家庭改善服务。
+    priority: 8
+    domain_patterns: []
+    keywords: [home, furniture, garden, gardening, decor, kitchen, appliance, household, 家居, 家具, 园艺, 装饰, 厨房, 家电]
+    negative_keywords: []
+  - id: environmental_waste
+    name: 环保/废弃物处理
+    definition: 环境保护、回收、废弃物处理、碳管理和可持续发展服务。
+    priority: 10
+    domain_patterns: []
+    keywords: [environmental, recycling, waste management, remediation, sustainability, carbon, ESG, 环保, 回收, 废弃物, 垃圾处理, 可持续, 碳管理]
+    negative_keywords: []
+  - id: local_services
+    name: 本地生活服务
+    definition: 维修、清洁、美容、搬家、家政、社区和面向本地消费者的服务。
+    priority: 6
+    domain_patterns: []
+    keywords: [local service, repair, cleaning, moving, salon, spa, household service, 本地服务, 维修, 清洁, 搬家, 美容, 家政]
+    negative_keywords: []
+  - id: unknown
+    name: 其他/未知
+    definition: 无法通过域名、页面标题、描述或关键词可靠判断的网站。
+    priority: -100
+    domain_patterns: []
+    keywords: []
+    negative_keywords: []
