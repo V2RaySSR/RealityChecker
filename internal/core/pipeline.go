@@ -4,7 +4,6 @@ import (
 	"context"
 	"fmt"
 	"sort"
-	"sync"
 	"time"
 
 	"RealityChecker/internal/detectors"
@@ -69,8 +68,8 @@ func (p *Pipeline) Execute(ctx context.Context, domain string) (*types.Detection
 		EarlyExit:   false,
 	}
 
-	// 并发执行检测阶段，提高检测效率
-	p.executeStagesConcurrently(ctx, pipelineCtx)
+	// 按依赖顺序执行单个域名的检测阶段；域名之间由批量管理器并发。
+	p.executeStages(ctx, pipelineCtx)
 
 	// 计算总耗时
 	pipelineCtx.Result.Duration = time.Since(startTime)
@@ -81,8 +80,8 @@ func (p *Pipeline) Execute(ctx context.Context, domain string) (*types.Detection
 	return pipelineCtx.Result, nil
 }
 
-// executeStagesConcurrently 并发执行检测阶段
-func (p *Pipeline) executeStagesConcurrently(ctx context.Context, pipelineCtx *types.PipelineContext) {
+// executeStages 按依赖关系执行检测阶段
+func (p *Pipeline) executeStages(ctx context.Context, pipelineCtx *types.PipelineContext) {
 	// 将检测阶段分为两组：阻塞检测和网络检测
 	var blockingStages []types.DetectionStage
 	var networkStages []types.DetectionStage
@@ -123,50 +122,33 @@ func (p *Pipeline) executeStagesConcurrently(ctx context.Context, pipelineCtx *t
 		return
 	}
 
-	// 并发执行网络检测阶段
+	// TLS/CDN 与热门网站检测共享结果，必须按优先级顺序执行。
 	if len(networkStages) > 0 {
-		p.executeNetworkStagesConcurrently(ctx, pipelineCtx, networkStages)
+		p.executeNetworkStagesSequentially(ctx, pipelineCtx, networkStages)
 	}
 }
 
-// executeNetworkStagesConcurrently 并发执行网络检测阶段
-func (p *Pipeline) executeNetworkStagesConcurrently(ctx context.Context, pipelineCtx *types.PipelineContext, stages []types.DetectionStage) {
-	// 使用信号量控制网络检测的并发数
-	networkConcurrency := 4 // 网络检测使用4个并发
-	semaphore := make(chan struct{}, networkConcurrency)
+// executeNetworkStagesSequentially 按优先级执行有数据依赖的网络检测阶段。
+func (p *Pipeline) executeNetworkStagesSequentially(ctx context.Context, pipelineCtx *types.PipelineContext, stages []types.DetectionStage) {
+	for _, stage := range stages {
+		select {
+		case <-ctx.Done():
+			return
+		default:
+		}
 
-	var wg sync.WaitGroup
-	for i, stage := range stages {
-		wg.Add(1)
-		go func(index int, s types.DetectionStage) {
-			defer wg.Done()
-
-			// 获取信号量
-			select {
-			case semaphore <- struct{}{}:
-				defer func() {
-					<-semaphore
-				}()
-			case <-ctx.Done():
-				return
-			}
-
-			// 执行检测阶段
-			func() {
-				defer func() {
-					if r := recover(); r != nil {
-						pipelineCtx.Result.Error = fmt.Errorf("检测阶段 %s panic: %v", s.Name(), r)
-					}
-				}()
-
-				if err := s.Execute(pipelineCtx); err != nil {
-					pipelineCtx.Result.Error = err
+		func() {
+			defer func() {
+				if recovered := recover(); recovered != nil {
+					pipelineCtx.Result.Error = fmt.Errorf("检测阶段 %s panic: %v", stage.Name(), recovered)
 				}
 			}()
-		}(i, stage)
-	}
 
-	wg.Wait()
+			if err := stage.Execute(pipelineCtx); err != nil {
+				pipelineCtx.Result.Error = err
+			}
+		}()
+	}
 }
 
 // evaluateSuitability 评估适合性
