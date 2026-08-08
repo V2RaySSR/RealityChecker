@@ -58,7 +58,11 @@ func (r *RootCmd) executeCSV(csvFile string) {
 	}
 
 	// 提取域名（从CERT_DOMAIN列）
-	domains := extractDomainsFromCSV(records)
+	domains, err := extractDomainsFromCSV(records)
+	if err != nil {
+		ui.PrintError(fmt.Sprintf("错误：解析CSV表头失败: %v", err))
+		return
+	}
 	if len(domains) == 0 {
 		ui.PrintErrorWithDetails(
 			"错误：未找到有效的域名",
@@ -84,17 +88,33 @@ func (r *RootCmd) executeCSV(csvFile string) {
 }
 
 // extractDomainsFromCSV 从CSV记录中提取域名
-func extractDomainsFromCSV(records [][]string) []string {
+func extractDomainsFromCSV(records [][]string) ([]string, error) {
 	var domains []string
 	domainSet := make(map[string]bool) // 用于去重
 
+	if len(records) == 0 {
+		return nil, fmt.Errorf("CSV文件为空")
+	}
+
+	certDomainIndex := -1
+	for i, header := range records[0] {
+		header = strings.TrimPrefix(header, "\ufeff")
+		if strings.EqualFold(strings.TrimSpace(header), "CERT_DOMAIN") {
+			certDomainIndex = i
+			break
+		}
+	}
+	if certDomainIndex < 0 {
+		return nil, fmt.Errorf("缺少 CERT_DOMAIN 列")
+	}
+
 	// 跳过标题行，从第二行开始处理
 	for i := 1; i < len(records); i++ {
-		if len(records[i]) < 3 {
+		if len(records[i]) <= certDomainIndex {
 			continue
 		}
 
-		certDomain := strings.TrimSpace(records[i][2]) // CERT_DOMAIN列
+		certDomain := strings.TrimSpace(records[i][certDomainIndex])
 		if certDomain == "" {
 			continue
 		}
@@ -114,7 +134,7 @@ func extractDomainsFromCSV(records [][]string) []string {
 		}
 	}
 
-	return domains
+	return domains, nil
 }
 
 // shouldExcludeDomain 判断是否应该排除某个域名
@@ -168,6 +188,11 @@ func shouldExcludeDomain(domain string) bool {
 
 	// 5. 排除包含多个连续点的域名
 	if strings.Contains(domain, "..") {
+		return true
+	}
+
+	// 6. 排除证书占位文本等不符合DNS域名语法的值
+	if !isValidDomain(domain) {
 		return true
 	}
 
