@@ -2,7 +2,6 @@ package cmd
 
 import (
 	"fmt"
-	"net"
 	"regexp"
 	"strings"
 
@@ -71,14 +70,6 @@ func isValidDomain(domain string) bool {
 	domainRegex := regexp.MustCompile(`^[a-zA-Z0-9]([a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?)*$`)
 	if !domainRegex.MatchString(domain) {
 		return false
-	}
-
-	// 尝试解析域名（不进行实际DNS查询）
-	_, err := net.LookupHost(domain)
-	if err != nil {
-		// 即使DNS解析失败，只要格式正确就认为是有效的
-		// 因为可能是网络问题或域名确实不存在
-		return true
 	}
 
 	return true
