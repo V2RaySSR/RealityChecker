@@ -19,9 +19,9 @@ jobs:
       uses: actions/checkout@v4
       
     - name: Set up Go
-      uses: actions/setup-go@v4
+      uses: actions/setup-go@v5
       with:
-        go-version: '1.21'
+        go-version-file: go.mod
         
     - name: Get version from tag
       id: version
@@ -40,33 +40,9 @@ jobs:
         BUILD_TIME=$(date -u +"%Y-%m-%d %H:%M:%S UTC")
         echo "time=$BUILD_TIME" >> $GITHUB_OUTPUT
         
-    - name: Build for multiple platforms
+    - name: Build for Linux and Windows
       run: |
-        # 创建输出目录
-        mkdir -p dist
-        
-        # 设置版本信息
-        VERSION="${{ steps.version.outputs.version }}"
-        COMMIT=$(git rev-parse --short HEAD)
-        BUILD_TIME=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
-        
-        # 构建标志 - 添加静态编译选项解决GLIBC兼容性问题
-        LDFLAGS="-X RealityChecker/internal/version.Version=$VERSION -X RealityChecker/internal/version.Commit=$COMMIT -X RealityChecker/internal/version.BuildTime=$BUILD_TIME -s -w"
-        
-        # Linux AMD64 - 静态编译
-        CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags "$LDFLAGS" -tags netgo -installsuffix netgo -o reality-checker .
-        chmod +x reality-checker
-        zip -j dist/reality-checker-linux-amd64.zip reality-checker
-        rm reality-checker
-        
-        # Linux ARM64 - 静态编译
-        CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -ldflags "$LDFLAGS" -tags netgo -installsuffix netgo -o reality-checker .
-        chmod +x reality-checker
-        zip -j dist/reality-checker-linux-arm64.zip reality-checker
-        rm reality-checker
-        
-        # 显示构建结果
-        ls -la dist/
+        VERSION="${{ steps.version.outputs.version }}" COMMIT="$(git rev-parse --short HEAD)" ./build.sh
         
     - name: Create Release
       if: startsWith(github.ref, 'refs/tags/')
@@ -75,51 +51,46 @@ jobs:
         files: |
           dist/*
         body: |
-          ## Reality协议目标网站检测工具 ${{ steps.version.outputs.version }}
-          
-          ### 使用方法
-          
-          详细使用方法请参考 [README.md](https://github.com/V2RaySSR/RealityChecker/blob/main/README.md)
-          
-          **下载说明：**
-          - `reality-checker-linux-amd64.zip` - Linux x86_64
-          - `reality-checker-linux-arm64.zip` - Linux ARM64
-          
-          **基本命令：**
+          ## RealityChecker ${{ steps.version.outputs.version }}
+
+          RealityChecker 用于发现、检测和筛选适合作为 Reality SNI 的目标网站。
+
+          ### 核心能力
+
+          - **IP 直接查询**：输入 VPS IP，自动查询所属 ASN、获取 RIPEstat 宣布网段，并按国家过滤候选 CIDR。
+          - **自动扫描与筛选**：检测 TLS 1.3、X25519、HTTP/2、证书、SNI、握手延迟、重定向、地理位置和 CDN。
+          - **推荐结果排序**：根据 CDN、热门网站、证书有效期、握手延迟和协议支持情况输出推荐星级。
+          - **多种工作流**：支持 ASN 网段查询、单域名、批量域名、CSV 文件和 stdin 管道检测。
+
+          ### 推荐工作流
+
           ```bash
-          # 单域名检测
-          ./reality-checker check example.com
-          
-          # 批量检测
-          ./reality-checker batch domain1 domain2 domain3
-          
-          # CSV文件检测
-          ./reality-checker csv domains.csv
+          # 从 VPS IP 自动发现并筛选目标
+          ./reality-checker auto 85.155.184.100 --limit 5
+
+          # 查询 ASN 在指定国家的网段
+          ./reality-checker asn AS15169 US > as15169-us.txt
+
+          # 扫描自定义网段文件
+          ./reality-checker auto --in as15169-us.txt --limit 10
           ```
-          
-          **推荐工作流程：**
-          1. 使用 [RealiTLScanner](https://github.com/XTLS/RealiTLScanner) 扫描VPS IP：
-             ```bash
-             ./RealiTLScanner -addr <VPS IP> -port 443 -thread 100 -timeout 5 -out file.csv
-             ```
-          2. 使用本工具检测生成的CSV文件：
-             ```bash
-             ./reality-checker csv file.csv
-             ```
-          
-          **重要提示：**
-          - RealiTLScanner 尽量在本地运行，不要在远端
-          - 多次运行RealiTLScanner时，请更改输出文件名，如：`file1.csv`、`file2.csv`、`file3.csv` 等
-          - 如果使用相同的文件名，可能会导致文件导出失败或覆盖之前的扫描结果
-          
-          ### 版本信息
-          - **版本**: ${{ steps.version.outputs.version }}
-          - **提交**: ${{ github.sha }}
-          - **构建时间**: ${{ steps.build_time.outputs.time }}
-          
-          ---
-          
-          **注意**: 本工具仅用于技术研究和学习目的，请遵守当地法律法规。
+
+          `auto` 输入单个 IPv4 会扩展为对应 `/24` 网段，IPv6 会扩展为 `/64`；输入 CIDR 时直接扫描该网段。
+          `--limit` 表示最终保留的合适目标数量上限，默认值为 5。
+
+          ### 其他用法
+
+          ```bash
+          ./reality-checker check example.com
+          ./reality-checker batch example.com example.org
+          ./reality-checker csv result.csv
+          cat domains.txt | ./reality-checker pipe
+          ```
+
+          请从下方 Assets 下载对应平台的构建产物；完整参数、配置和结果字段说明请参阅
+          [README.md](https://github.com/qualvey/RealityChecker/blob/main/README.md)。
+
+          > 本工具仅用于技术研究和学习，请遵守当地法律法规并合理使用网络资源。
         draft: false
         prerelease: false
       env:

@@ -20,13 +20,18 @@ type GitHubRelease struct {
 func PrintUsage() {
 	fmt.Printf("Reality协议目标网站检测器 %s\n\n", version.GetVersion())
 	fmt.Println("用法:")
+	fmt.Println("  reality-checker asn <ASN> <国家>       查询ASN前缀并按国家过滤")
+	fmt.Println("  reality-checker auto <ip/cidr> [--country CC] [--limit N] 自动查ASN并管道扫描检测 (推荐)")
+	fmt.Println("  reality-checker pipe                    从标准输入(Stdin)管道流式读取检测")
 	fmt.Println("  reality-checker check <domain>          检测单个域名")
-	fmt.Println("  reality-checker batch <domain1> <domain2> <domain3> ...  批量检测域名")
+	fmt.Println("  reality-checker batch <d1> <d2> ...     批量检测多个域名")
 	fmt.Println("  reality-checker csv <csv_file>          从CSV文件批量检测域名")
 	fmt.Println("")
 	fmt.Println("示例:")
+	fmt.Println("  reality-checker asn AS15169 US > as15169-us.txt")
+	fmt.Println("  reality-checker auto 85.155.184.100 --limit 5")
+	fmt.Println("  ./RealiTLScanner -addr 85.155.184.0/23 -out /dev/stdout | ./reality-checker pipe")
 	fmt.Println("  reality-checker check apple.com")
-	fmt.Println("  reality-checker batch apple.com tesla.com microsoft.com")
 	fmt.Println("  reality-checker csv file.csv")
 }
 
@@ -97,22 +102,7 @@ func getLatestVersion() string {
 
 // getVersionInfo 获取版本信息字符串
 func getVersionInfo() string {
-	currentVersion := version.GetVersion() // 使用动态版本号
-
-	latestVersion := getLatestVersion()
-
-	if latestVersion == "" {
-		// 无法获取最新版本，只显示当前版本
-		return currentVersion
-	}
-
-	if latestVersion == currentVersion {
-		// 版本相同，只显示当前版本
-		return currentVersion
-	}
-
-	// 版本不同，显示当前版本和最新版本
-	return fmt.Sprintf("%s (最新: %s)", currentVersion, latestVersion)
+	return version.GetVersion()
 }
 
 // getDisplayWidth 计算字符串的显示宽度（中文字符占2个位置）
@@ -130,21 +120,6 @@ func getDisplayWidth(s string) int {
 	return width
 }
 
-// PrintAdvertisement 打印广告信息
+// PrintAdvertisement 打印广告信息 (已移除)
 func PrintAdvertisement() {
-	// 使用颜色代码
-	blue := "\033[36m"   // 青色
-	yellow := "\033[33m" // 黄色
-	white := "\033[37m"  // 白色
-	reset := "\033[0m"   // 重置颜色
-
-	fmt.Println()
-	fmt.Printf("%s-----------------------------------------------------%s\n", white, reset)
-	fmt.Println()
-	fmt.Printf("%s %s五年老机场%s %s%shttps://goii.cc/mn%s %s（牧牛云）%s\n",
-		white,
-		yellow, reset,
-		blue, white, reset,
-		yellow, reset)
-	fmt.Println()
 }

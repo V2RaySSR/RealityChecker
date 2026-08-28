@@ -66,6 +66,7 @@ func (tf *TableFormatter) FormatSuitableTable(results []*types.DetectionResult) 
 		if result.Network != nil && result.Network.FinalDomain != "" {
 			finalDomain = result.Network.FinalDomain
 		}
+		finalDomainLink := "https://" + finalDomain
 
 		// 基础条件（TLS1.3 + X25519 + H2 + SNI匹配）
 		var basicConditionsText string
@@ -155,8 +156,6 @@ func (tf *TableFormatter) FormatSuitableTable(results []*types.DetectionResult) 
 					pageStatusText = text.FgGreen.Sprint(fmt.Sprintf("%d", statusCode))
 				case 301, 302:
 					pageStatusText = text.FgYellow.Sprint(fmt.Sprintf("%d", statusCode))
-				case 404:
-					pageStatusText = text.FgBlue.Sprint(fmt.Sprintf("%d", statusCode))
 				default:
 					pageStatusText = text.FgRed.Sprint(fmt.Sprintf("%d", statusCode))
 				}
@@ -169,7 +168,7 @@ func (tf *TableFormatter) FormatSuitableTable(results []*types.DetectionResult) 
 
 		// 添加行数据
 		t.AppendRow(table.Row{
-			finalDomain,
+			finalDomainLink,
 			basicConditionsText,
 			handshakeText,
 			certText,

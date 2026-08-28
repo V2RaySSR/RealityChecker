@@ -1,4 +1,6 @@
 reality-checker
+reality-checker.exe
+*.exe
 PROJECT_STATUS.md
 
 # 系统文件
@@ -16,3 +18,4 @@ Thumbs.db
 vendor/
 *.test
 *.prof
+dist/

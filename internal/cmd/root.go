@@ -11,6 +11,7 @@ import (
 	"RealityChecker/internal/batch"
 	"RealityChecker/internal/config"
 	"RealityChecker/internal/core"
+	"RealityChecker/internal/logger"
 	"RealityChecker/internal/ui"
 	"RealityChecker/internal/version"
 )
@@ -30,6 +31,9 @@ func NewRootCmd() (*RootCmd, error) {
 	if err != nil {
 		return nil, fmt.Errorf("加载配置失败: %v", err)
 	}
+
+	// 初始化日志系统
+	logger.Init(cfg.Log.Level, cfg.Log.File)
 
 	// 创建引擎
 	engine := core.NewEngine(cfg)
@@ -71,6 +75,12 @@ func (r *RootCmd) Execute() {
 	}
 
 	switch os.Args[1] {
+	case "asn":
+		executeASN(os.Args[2:])
+	case "pipe":
+		r.executePipe()
+	case "auto":
+		r.parseAndExecuteAuto(os.Args[2:])
 	case "check":
 		if len(os.Args) < 3 {
 			ui.PrintErrorWithDetails(
@@ -105,10 +115,12 @@ func (r *RootCmd) Execute() {
 		r.executeCSV(os.Args[2])
 	case "version", "-v", "--version":
 		r.showVersion()
+	case "help", "-h", "--help":
+		ui.PrintUsage()
 	default:
 		ui.PrintErrorWithDetails(
 			fmt.Sprintf("错误：未知命令 '%s'", os.Args[1]),
-			"可用命令: check, batch, csv, version",
+			"可用命令: asn, auto, pipe, check, batch, csv, version",
 		)
 		os.Exit(1)
 	}

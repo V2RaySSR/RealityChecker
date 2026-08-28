@@ -31,8 +31,8 @@ type DetectionResult struct {
 
 // StatusCodeCategory 状态码分类常量
 const (
-	StatusCodeCategorySafe     = "safe"     // 安全状态码：200, 301, 302, 404
-	StatusCodeCategoryExcluded = "excluded" // 排除状态码：401, 403, 407, 408, 429, 5xx
+	StatusCodeCategorySafe     = "safe"     // 安全状态码：200, 301, 302
+	StatusCodeCategoryExcluded = "excluded" // 排除状态码：404, 401, 403, 407, 408, 429, 5xx
 	StatusCodeCategoryNetwork  = "network"  // 网络不可达
 )
 
@@ -44,7 +44,7 @@ func ClassifyStatusCode(statusCode int, accessible bool) string {
 
 	// 安全的状态码
 	switch statusCode {
-	case 200, 301, 302, 404:
+	case 200, 301, 302:
 		return StatusCodeCategorySafe
 	}
 
@@ -331,14 +331,31 @@ type TLSConfig struct {
 	NextProtos   []string
 }
 
+// RealityFilterConfig REALITY 选型策略配置
+type RealityFilterConfig struct {
+	RequireNoCDN   bool  `yaml:"require_no_cdn"`
+	MaxHandshakeMS int64 `yaml:"max_handshake_ms"`
+	RequireNoHot   bool  `yaml:"require_no_hot"`
+	MinCertDays    int   `yaml:"min_cert_days"`
+	MinStars       int   `yaml:"min_stars"`
+}
+
+// LogConfig 日志配置
+type LogConfig struct {
+	Level string `yaml:"level"`
+	File  string `yaml:"file"`
+}
+
 // Config 配置结构
 type Config struct {
-	Network     NetworkConfig     `yaml:"network"`
-	TLS         TLSConfig         `yaml:"tls"`
-	Concurrency ConcurrencyConfig `yaml:"concurrency"`
-	Output      OutputConfig      `yaml:"output"`
-	Cache       CacheConfig       `yaml:"cache"`
-	Batch       BatchConfig       `yaml:"batch"`
+	Network       NetworkConfig       `yaml:"network"`
+	TLS           TLSConfig           `yaml:"tls"`
+	Concurrency   ConcurrencyConfig   `yaml:"concurrency"`
+	Output        OutputConfig        `yaml:"output"`
+	Cache         CacheConfig         `yaml:"cache"`
+	Batch         BatchConfig         `yaml:"batch"`
+	RealityFilter RealityFilterConfig `yaml:"reality_filter"`
+	Log           LogConfig           `yaml:"log"`
 }
 
 // NetworkConfig 网络配置
